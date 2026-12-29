@@ -8,7 +8,7 @@ import com.bookstore.utils.messageUtils.MessageUtil;
 import com.bookstore.utils.sessionUtils.SessionUtil;
 import java.util.Map;
 import java.util.List;
-import net.sf.json.JSONObject;
+import com.alibaba.fastjson.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -46,7 +46,7 @@ public class UserController {
   List<User> getAllUsers() {
     JSONObject Auth = SessionUtil.getAuth();
     if(Auth==null) return null;
-    Integer isAdmin = Auth.getInt("userType");
+    Integer isAdmin = Auth.getIntValue("userType");
     if(isAdmin==0) return null;
     return userService.getAllUsers();
   }
@@ -87,7 +87,7 @@ public class UserController {
     JSONObject Auth = SessionUtil.getAuth();
     System.out.println("checkSession: " + Auth);
     if (Auth != null) {
-      Integer isAdmin = Auth.getInt("userType");
+      Integer isAdmin = Auth.getIntValue("userType");
       if (isAdmin == 0) {
         return MessageUtil
             .createMessage(MessageUtil.NOT_ALLOW_CODE, MessageUtil.NOT_ALLOW_MSG);

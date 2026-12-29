@@ -1,6 +1,6 @@
 package com.bookstore.utils.sessionUtils;
 
-import net.sf.json.JSONObject;
+import com.alibaba.fastjson.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -79,9 +79,9 @@ class SessionUtilTest {
         JSONObject authObject = SessionUtil.getAuth();
 
         assertNotNull(authObject);
-        assertEquals(1, authObject.getInt("userId"));
+        assertEquals(1, authObject.getIntValue("userId"));
         assertEquals("test", authObject.getString("username"));
-        assertEquals(1, authObject.getInt("userType"));
+        assertEquals(1, authObject.getIntValue("userType"));
     }
 
     @Test
