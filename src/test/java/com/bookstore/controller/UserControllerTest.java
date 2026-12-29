@@ -6,7 +6,7 @@ import com.bookstore.service.UserService;
 import com.bookstore.utils.messageUtils.Message;
 import com.bookstore.utils.messageUtils.MessageUtil;
 import com.bookstore.utils.sessionUtils.SessionUtil;
-import net.sf.json.JSONObject;
+import com.alibaba.fastjson.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

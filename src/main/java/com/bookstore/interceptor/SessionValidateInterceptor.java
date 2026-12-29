@@ -3,7 +3,7 @@ package com.bookstore.interceptor;
 import com.bookstore.utils.messageUtils.Message;
 import com.bookstore.utils.messageUtils.MessageUtil;
 import com.bookstore.utils.sessionUtils.SessionUtil;
-import net.sf.json.JSONObject;
+import com.alibaba.fastjson.JSON;
 import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -31,7 +31,7 @@ public class SessionValidateInterceptor extends HandlerInterceptorAdapter {
         response.setCharacterEncoding("UTF-8");
         response.setContentType("application/json; charset=utf-8");
         try (PrintWriter writer = response.getWriter()) {
-            writer.print(JSONObject.fromObject(message));
+            writer.print(JSON.toJSONString(message));
         } catch (IOException e) {
             System.out.println("send json back error");
         }

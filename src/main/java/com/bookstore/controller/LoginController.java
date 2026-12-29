@@ -6,7 +6,8 @@ import com.bookstore.service.UserService;
 import com.bookstore.utils.messageUtils.Message;
 import com.bookstore.utils.messageUtils.MessageUtil;
 import com.bookstore.utils.sessionUtils.SessionUtil;
-import net.sf.json.JSONObject;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -43,7 +44,7 @@ public class LoginController {
             newSession.put("userType", userAuth.getUserType());
             SessionUtil.setSession(newSession);
 
-            JSONObject responseData = JSONObject.fromObject(userAuth);
+            JSONObject responseData = (JSONObject) JSON.toJSON(userAuth);
             responseData.remove("userPassword");
 
             return MessageUtil.createMessage(MessageUtil.LOGIN_SUCCESS_CODE, MessageUtil.LOGIN_SUCCESS_MSG, responseData);

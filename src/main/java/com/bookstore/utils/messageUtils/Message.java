@@ -1,6 +1,6 @@
 package com.bookstore.utils.messageUtils;
 
-import net.sf.json.JSONObject;
+import com.alibaba.fastjson.JSONObject;
 
 public class Message {
     private int status;
